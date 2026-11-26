@@ -1,0 +1,45 @@
+# Weekly rebuild of the BetBus line data from the official VRN timetable (VRN publishes about every two weeks).
+name: Build line data
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the official VRN timetable
+        run: |
+          curl -sSfL --retry 3 -o gtfs.zip "https://geoportal.vrn.de/services/sharing/rest/content/items/4ec4b1d131eb46a6bb8e216ce9b90eff/data"
+          mkdir gtfs && unzip -q gtfs.zip agency.txt routes.txt trips.txt stop_times.txt stops.txt calendar.txt calendar_dates.txt feed_info.txt shapes.txt -d gtfs
+      - name: Build the line files
+        run: |
+          mkdir -p out
+          python3 -I tools/vrn_gtfs_lines.py gtfs data/index.json out/vrn-lines.json "" out/qnv-trips.json
+          cp site/index.html out/
+          python3 -c "import json;d=json.load(open('out/vrn-lines.json'));assert len(d['lines'])>100,d.get('feedVersion');print(d['feedVersion'],d['validTo'],len(d['lines']))"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

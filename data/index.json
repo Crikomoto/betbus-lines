@@ -1,0 +1,458 @@
+[
+  {
+    "bbox": [
+      49.1217768022442,
+      7.163607506187791,
+      49.726745092003775,
+      8.028473405095616
+    ],
+    "file": "westpfalz.json",
+    "lines": [
+      {
+        "id": 3678767,
+        "name": "Bus 170: Kaiserslautern => Stelzenberg => Trippstadt",
+        "number": "170",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 16
+      },
+      {
+        "id": 3678768,
+        "name": "Bus 170: Trippstadt => Stelzenberg => Kaiserslautern",
+        "number": "170",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 17
+      },
+      {
+        "id": 3968143,
+        "name": "Bus 170: Kaiserslautern => Stelzenberg => Langensohl => Trippstadt",
+        "number": "170",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 17
+      },
+      {
+        "id": 3968144,
+        "name": "Bus 170: Trippstadt => Langensohl => Stelzenberg => Kaiserslautern",
+        "number": "170",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 18
+      },
+      {
+        "id": 4216130,
+        "name": "Bus 171: Landstuhl => Wallhalben",
+        "number": "171",
+        "op": "Saar-Pfalz-Bus",
+        "stops": 7
+      },
+      {
+        "id": 5463302,
+        "name": "Bus 160: Ramstein => Kaiserslautern",
+        "number": "160",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 37
+      },
+      {
+        "id": 5463393,
+        "name": "Bus 160: Kaiserslautern => Ramstein",
+        "number": "160",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 38
+      },
+      {
+        "id": 12954982,
+        "name": "Bus 161: Kaiserslautern => Saalstadt",
+        "number": "161",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 14
+      },
+      {
+        "id": 12955152,
+        "name": "Bus 161: Weselberg => Landstuhl",
+        "number": "161",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 21
+      },
+      {
+        "id": 12978548,
+        "name": "Bus 171: Wallhalben => Landstuhl",
+        "number": "171",
+        "op": "Saar-Pfalz-Bus",
+        "stops": 8
+      },
+      {
+        "id": 12978703,
+        "name": "Bus 172: Landstuhl => Bruchmühlbach",
+        "number": "172",
+        "op": "",
+        "stops": 8
+      },
+      {
+        "id": 12979151,
+        "name": "Bus 172: Bruchmühlbach => Landstuhl",
+        "number": "172",
+        "op": "",
+        "stops": 10
+      },
+      {
+        "id": 21037942,
+        "name": "Bus 170: Trippstadt => Kaiserslautern",
+        "number": "170",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 10
+      },
+      {
+        "id": 21037943,
+        "name": "Bus 170: Kaiserslautern => Unterhammer => Trippstadt",
+        "number": "170",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 23
+      },
+      {
+        "id": 21085547,
+        "name": "Bus 180: Kaiserslautern => Stelzenberg => Bann",
+        "number": "180",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 32
+      },
+      {
+        "id": 21085548,
+        "name": "Bus 180: Bann => Stelzenberg => Kaiserslautern",
+        "number": "180",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 31
+      },
+      {
+        "id": 21281128,
+        "name": "Bus 161: Landstuhl => Trippstadt",
+        "number": "161",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 26
+      },
+      {
+        "id": 12979229,
+        "name": "Bus 175: Landstuhl Bf. => Atzel => Melkerei => Landstuhl Bf.",
+        "number": "175",
+        "op": "",
+        "stops": 8
+      }
+    ],
+    "title": "Westpfalz"
+  },
+  {
+    "bbox": [
+      48.957865703189945,
+      7.2502435880325,
+      49.464866105635366,
+      8.248286923658165
+    ],
+    "file": "suedwestpfalz.json",
+    "lines": [
+      {
+        "id": 1839594,
+        "name": "Bus 545: Bad Bergzabern => Berwartstein => Dahn",
+        "number": "545",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 16
+      },
+      {
+        "id": 2266078,
+        "name": "Bus 545: Dahn => Berwartstein => Bad Bergzabern",
+        "number": "545",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 18
+      },
+      {
+        "id": 2267321,
+        "name": "Bus 545: Bad Bergzabern => Lauterschwan => Dahn",
+        "number": "545",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 19
+      },
+      {
+        "id": 2267322,
+        "name": "Bus 545: Dahn => Lauterschwan => Bad Bergzabern",
+        "number": "545",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 19
+      },
+      {
+        "id": 2717625,
+        "name": "Bus 203: Windsberg => Pirmasens",
+        "number": "203",
+        "op": "",
+        "stops": 6
+      },
+      {
+        "id": 2717626,
+        "name": "Bus 203: Pirmasens => Windsberg",
+        "number": "203",
+        "op": "",
+        "stops": 3
+      },
+      {
+        "id": 2793446,
+        "name": "Bus 258: Hauenstein Bf. => Hauenstein",
+        "number": "258",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 4
+      },
+      {
+        "id": 2793448,
+        "name": "Bus 258: Hauenstein => Hauenstein Bf.",
+        "number": "258",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 4
+      },
+      {
+        "id": 4153327,
+        "name": "Bus 244: Waldfischbach => Weselberg",
+        "number": "244",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 2
+      },
+      {
+        "id": 5755877,
+        "name": "Bus 256: Leimen => Pirmasens",
+        "number": "256",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 26
+      },
+      {
+        "id": 5755878,
+        "name": "Bus 256: Pirmasens => Leimen",
+        "number": "256",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 23
+      },
+      {
+        "id": 13102893,
+        "name": "Bus 242: Pirmasens => Riedelberg",
+        "number": "242",
+        "op": "",
+        "stops": 3
+      },
+      {
+        "id": 13102983,
+        "name": "Bus 242: Riedelberg => Pirmasens",
+        "number": "242",
+        "op": "",
+        "stops": 4
+      },
+      {
+        "id": 21323286,
+        "name": "Bus 244: Linden => Waldfischbach",
+        "number": "244",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 7
+      },
+      {
+        "id": 21323287,
+        "name": "Bus 244: Waldfischbach => Linden",
+        "number": "244",
+        "op": "Queichtal Nahverkehsgesellschaft GmbH",
+        "stops": 8
+      }
+    ],
+    "title": "Südwestpfalz"
+  },
+  {
+    "bbox": [
+      48.94657350237736,
+      7.671882591520649,
+      49.444778006544254,
+      8.505131312576397
+    ],
+    "file": "suedpfalz.json",
+    "lines": [
+      {
+        "id": 1839593,
+        "name": "Bus 525: Annweiler => Bad Bergzabern",
+        "number": "525",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 22
+      },
+      {
+        "id": 2238896,
+        "name": "Bus 527: Annweiler => Burg Trifels",
+        "number": "527",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 7
+      },
+      {
+        "id": 2238897,
+        "name": "Bus 527: Burg Trifels => Annweiler",
+        "number": "527",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 6
+      },
+      {
+        "id": 2244010,
+        "name": "Bus 531: Annweiler => Landau",
+        "number": "531",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 34
+      },
+      {
+        "id": 2253104,
+        "name": "Bus 531: Landau => Annweiler",
+        "number": "531",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 33
+      },
+      {
+        "id": 2254848,
+        "name": "Bus 526: Annweiler => Hofstätten",
+        "number": "526",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 9
+      },
+      {
+        "id": 2261602,
+        "name": "Bus 526: Hofstätten => Annweiler",
+        "number": "526",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 10
+      },
+      {
+        "id": 2263084,
+        "name": "Bus 525: Bad Bergzabern => Annweiler",
+        "number": "525",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 22
+      },
+      {
+        "id": 12111145,
+        "name": "Bus 521: Landau => Albersweiler",
+        "number": "521",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 12
+      },
+      {
+        "id": 12111219,
+        "name": "Bus 523: Albersweiler => Bindersbach",
+        "number": "523",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 16
+      },
+      {
+        "id": 12111274,
+        "name": "Bus 523: Bindersbach=> Albersweiler",
+        "number": "523",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 18
+      },
+      {
+        "id": 12111314,
+        "name": "Bus 524: Albersweiler => Klingenmünster",
+        "number": "524",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 15
+      },
+      {
+        "id": 12111338,
+        "name": "Bus 524: Klingenmünster => Albersweiler",
+        "number": "524",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 16
+      },
+      {
+        "id": 12111625,
+        "name": "Bus 530: Landau => Siebeldingen-Birkweiler Bahnhof",
+        "number": "530",
+        "op": "",
+        "stops": 24
+      },
+      {
+        "id": 12111628,
+        "name": "Bus 530: Siebeldingen-Birkweiler Bahnhof => Landau",
+        "number": "530",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 23
+      },
+      {
+        "id": 12113414,
+        "name": "Bus 534: Landau => Bornheim => Mörlheim => Landau",
+        "number": "534",
+        "op": "QNV Stadtverkehr Landau GmbH",
+        "stops": 14
+      },
+      {
+        "id": 12115815,
+        "name": "Bus 540: Bad Bergzabern => Landau",
+        "number": "540",
+        "op": "QNV Südpfalz Nahverkehrsgesellschaft GmbH",
+        "stops": 32
+      },
+      {
+        "id": 12115838,
+        "name": "Bus 540: Landau => Bad Bergzabern",
+        "number": "540",
+        "op": "QNV Südpfalz Nahverkehrsgesellschaft GmbH",
+        "stops": 32
+      },
+      {
+        "id": 12116054,
+        "name": "Bus 541: Bad Bergzabern => Landau",
+        "number": "541",
+        "op": "QNV Südpfalz Nahverkehrsgesellschaft GmbH",
+        "stops": 14
+      },
+      {
+        "id": 12116116,
+        "name": "Bus 541: Landau => Bad Bergzabern",
+        "number": "541",
+        "op": "QNV Südpfalz Nahverkehrsgesellschaft GmbH",
+        "stops": 14
+      },
+      {
+        "id": 15100397,
+        "name": "Bus 532: Queichheim => Mörzheim",
+        "number": "532",
+        "op": "QNV Stadtverkehr Landau GmbH",
+        "stops": 17
+      },
+      {
+        "id": 15486032,
+        "name": "Bus 521: Albersweiler => Landau",
+        "number": "521",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 14
+      },
+      {
+        "id": 16924120,
+        "name": "Bus 532: Mörzheim => Queichheim",
+        "number": "532",
+        "op": "QNV Stadtverkehr Landau GmbH",
+        "stops": 15
+      },
+      {
+        "id": 20980794,
+        "name": "Bus 522: Albersweiler => Ramberg => Eußerthal => Albersweiler",
+        "number": "522",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 21
+      },
+      {
+        "id": 20980797,
+        "name": "Bus 522: Albersweiler => Eußerthal => Ramberg => Albersweiler",
+        "number": "522",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 21
+      },
+      {
+        "id": 20984495,
+        "name": "Bus 521: Landau => Burrweiler => Albersweiler",
+        "number": "521",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 18
+      },
+      {
+        "id": 20984496,
+        "name": "Bus 521: Albersweiler => Burrweiler => Landau",
+        "number": "521",
+        "op": "Queichtal Nahverkehrsgesellschaft GmbH",
+        "stops": 19
+      }
+    ],
+    "title": "Südpfalz"
+  }
+]
