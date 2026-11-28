@@ -58,3 +58,56 @@ def qnv_trips(variants, cal):
             per[(minutes(dep), sum(1 << d for d in cal.get(service, ())), at.get(p))] += 1
         out[l["vk"]] = [[d, mask] + ([pi] if pi is not None else []) for d, mask, pi in sorted(per, key=lambda k: (k[0], k[1], -1 if k[2] is None else k[2]))]
     return out, pat
+
+
+def date_exceptions(variants, cal, run_dates, dates):
+    """Holidays and special days: where the weekday rule (`cal`: service -> weekdays it ever runs on) and the real calendar (`run_dates`:
+    service -> {'YYYYMMDD'} it really runs on, calendar.txt minus calendar_dates exception 2 plus exception 1) disagree.
+    -> {'YYYYMMDD': {variant key: [[minutes that do NOT run], [minutes that run although the weekday rule would not offer them]]}}.
+    Minutes are first-stop departures as in qnv_trips (1440 and up = after midnight of that service day). Only differing days/variants are listed.
+    dates: iterable of 'YYYYMMDD' to check (the feed's validity window)."""
+    import datetime
+    dates = list(dates)  # may be a generator: it is walked once per variant
+    out = {}
+    for l in variants:
+        by_service = defaultdict(set)
+        for d in l["_deps"]:
+            m = minutes(d[0])
+            if m is not None:
+                by_service[d[1]].add(m)
+        for ymd in dates:
+            wd = datetime.datetime.strptime(ymd, "%Y%m%d").weekday()
+            offered = set().union(*(ms for s, ms in by_service.items() if wd in cal.get(s, ())))
+            actual = set().union(*(ms for s, ms in by_service.items() if ymd in run_dates.get(s, ())))
+            off, on = sorted(offered - actual), sorted(actual - offered)
+            if off or on:
+                out.setdefault(ymd, {})[l["vk"]] = [off, on]
+    return out
+
+
+def majority_weekdays(run_dates, dates):
+    """service -> weekdays (0 = Mon) on which it runs on more than half of that weekday's dates in `dates`.
+    This is the weekday mask of qnv_trips when holiday exceptions are written: the feed models most services as single dates, so
+    'ever ran on a Wednesday' would mark nearly every trip as running every day and `date_exceptions` would list almost every date."""
+    import datetime
+    dates = list(dates)
+    total = defaultdict(int)
+    for ymd in dates:
+        total[datetime.datetime.strptime(ymd, "%Y%m%d").weekday()] += 1
+    out = {}
+    for service, days in run_dates.items():
+        hit = defaultdict(int)
+        for ymd in days:
+            hit[datetime.datetime.strptime(ymd, "%Y%m%d").weekday()] += 1
+        out[service] = {wd for wd, n in hit.items() if 2 * n > total[wd]}
+    return out
+
+
+def group_exceptions(by_date):
+    """date_exceptions output -> {variant key: [[[dates], [minutes off], [minutes on]], ...]}: days with the same change of one variant (all
+    school days, all holidays) share one entry, which keeps the file about a third of the per-date size."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for ymd in sorted(by_date):
+        for vk, (off, on) in by_date[ymd].items():
+            groups[vk][(tuple(off), tuple(on))].append(ymd)
+    return {vk: [[days, list(off), list(on)] for (off, on), days in g.items()] for vk, g in groups.items()}

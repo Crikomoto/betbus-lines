@@ -5,6 +5,7 @@ For each bus line running in our map regions: every variant (direction + stop se
 its stops with coordinates, the days it runs (from calendar.txt) and whether it is a school service.
 
 Usage: python3 -I tools/vrn_gtfs_lines.py <unzipped gtfs dir> mobile/assets/maps/index.json mobile/assets/maps/vrn-lines.json [ignored: YYYYMMDD] [qnv-trips.json]
+(also writes qnv-trips-v2.json next to it: new masks + holiday exceptions `ex`)
 Download: https://geoportal.vrn.de/services/sharing/rest/content/items/4ec4b1d131eb46a6bb8e216ce9b90eff/data
 """
 import csv
@@ -21,7 +22,7 @@ from collections import Counter, defaultdict
 _spec = importlib.util.spec_from_file_location("trip_pattern", os.path.join(os.path.dirname(os.path.abspath(__file__)), "trip_pattern.py"))
 _tp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_tp)
-trip_pattern, qnv_trips = _tp.trip_pattern, _tp.qnv_trips
+trip_pattern, qnv_trips, date_exceptions, majority_weekdays, group_exceptions = _tp.trip_pattern, _tp.qnv_trips, _tp.date_exceptions, _tp.majority_weekdays, _tp.group_exceptions
 
 BUS = {"3", "700", "701", "702", "704", "705", "711", "712", "715"}
 # A variant belongs to a region when at least this share of its stops lies in the region's box.
@@ -231,6 +232,44 @@ def service_weekdays(gtfs, today):
     return out
 
 
+def service_run_dates(gtfs, first, last):
+    """The days (YYYYMMDD, first..last) each service really runs on: calendar.txt ranges and weekdays, minus calendar_dates.txt
+    exception 2 (holidays: not running), plus exception 1 (added days). service_weekdays only knows the weekdays; this keeps the exceptions."""
+    import datetime
+    day = datetime.timedelta(days=1)
+    out = defaultdict(set)
+    lo, hi = datetime.datetime.strptime(first, "%Y%m%d"), datetime.datetime.strptime(last, "%Y%m%d")
+    for c in rows(f"{gtfs}/calendar.txt"):
+        d = max(datetime.datetime.strptime(c["start_date"], "%Y%m%d"), lo)
+        end = min(datetime.datetime.strptime(c["end_date"], "%Y%m%d"), hi)
+        while d <= end:
+            if c.get(DAYS[d.weekday()]) == "1":
+                out[c["service_id"]].add(d.strftime("%Y%m%d"))
+            d += day
+    for r in rows(f"{gtfs}/calendar_dates.txt"):
+        if not first <= r["date"] <= last:
+            continue
+        if r["exception_type"] == "1":
+            out[r["service_id"]].add(r["date"])
+        elif r["exception_type"] == "2":
+            out[r["service_id"]].discard(r["date"])
+    return out
+
+
+def window_dates(first, last):
+    import datetime
+    d, hi = datetime.datetime.strptime(first, "%Y%m%d"), datetime.datetime.strptime(last, "%Y%m%d")
+    while d <= hi:
+        yield d.strftime("%Y%m%d")
+        d += datetime.timedelta(days=1)
+
+
+def trips_v2_path(trips_path):
+    """qnv-trips.json -> qnv-trips-v2.json next to it (the new-format file; the old name keeps the old format for older builds)."""
+    base, ext = os.path.splitext(trips_path)
+    return f"{base}-v2{ext}"
+
+
 def variant_key(route_id, direction, stop_ids):
     """Short stable key of one exact variant (route, direction, stop sequence)."""
     return hashlib.sha1(f"{route_id}|{direction}|{','.join(stop_ids)}".encode()).hexdigest()[:8]
@@ -365,7 +404,16 @@ def main(gtfs, index_path, out_path, today=None, trips_path=None):
         if k not in merged or l["trips"] > merged[k]["trips"]:
             merged[k] = l
     lines = list(merged.values())
+    # qnv-trips.json keeps the OLD format (a weekday mask = any weekday the service ever runs on, no `ex`): builds up to 0.5.14 read only this file.
     trips_out, pat_out = qnv_trips(lines_all, cal)
+    # qnv-trips-v2.json (new apps read it first): the weekday mask of a departure is the weekday a service runs on in most weeks, and the days where
+    # the real calendar differs (holidays, single added days) are written to `ex`; the app applies them (core/tripTimes.ts departuresToday).
+    first, last = feed_anchor(feed), feed["feed_end_date"]
+    window = list(window_dates(first, last))
+    run_dates = service_run_dates(gtfs, first, last)
+    mask_cal = majority_weekdays(run_dates, window)
+    trips_v2, pat_v2 = qnv_trips(lines_all, mask_cal)
+    ex_out = group_exceptions(date_exceptions(lines_all, mask_cal, run_dates, window))
     add_shapes(gtfs, lines)
     lines.sort(key=lambda l: (l["agency"], l["number"], l["name"]))
     out = {
@@ -378,6 +426,7 @@ def main(gtfs, index_path, out_path, today=None, trips_path=None):
     json.dump(out, open(out_path, "w"), ensure_ascii=False, separators=(",", ":"))
     if trips_path:
         json.dump({"feedVersion": feed["feed_version"], "trips": trips_out, "pat": pat_out}, open(trips_path, "w"), separators=(",", ":"))
+        json.dump({"feedVersion": feed["feed_version"], "trips": trips_v2, "pat": pat_v2, "ex": ex_out}, open(trips_v2_path(trips_path), "w"), separators=(",", ":"))
     by = Counter(l["agency"] for l in lines)
     print(f"{len(lines)} line variants, {len({(l['agency'], l['number']) for l in lines})} lines, {sum(l['school'] for l in lines)} school variants")
     for a, n in by.most_common():
